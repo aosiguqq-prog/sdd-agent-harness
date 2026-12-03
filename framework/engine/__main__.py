@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -38,6 +40,29 @@ def _product_dir(name: str) -> Path:
     return PRODUCTS / name
 
 
+def init_git(path: Path) -> str:
+    """Make the product folder its own git repository with a first commit (issue #13).
+
+    Never fails the bootstrap: without git, or without a git identity for the commit,
+    it returns a message saying what was skipped."""
+    if shutil.which("git") is None:
+        return "git not found: product is not under version control"
+    path = Path(path)
+
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=str(path), capture_output=True, text=True)
+
+    if git("init", "-b", "main").returncode != 0:          # git < 2.28 has no -b
+        if git("init").returncode != 0:
+            return "git init failed: product is not under version control"
+        git("symbolic-ref", "HEAD", "refs/heads/main")
+    git("add", "-A")
+    if git("commit", "-m", "0-bootstrap: create product").returncode != 0:
+        return "git repository created; first commit skipped (set git user.name and user.email)"
+    git("tag", "gate/0-bootstrap")
+    return "git repository created with the first commit (tag gate/0-bootstrap)"
+
+
 def cmd_new(args) -> int:
     dst = _product_dir(args.name)
     if dst.exists():
@@ -53,10 +78,14 @@ def cmd_new(args) -> int:
             text = text.replace("<one-line description of what this product does>", args.desc)
         (dst / fn).write_text(text, encoding="utf-8")
     (dst / "activity-log.md").write_text(f"# Activity log · {args.name}\n\n", encoding="utf-8")
+    if (TEMPLATE / ".gitignore").exists():
+        shutil.copyfile(TEMPLATE / ".gitignore", dst / ".gitignore")
     st = State.load(dst / "sdd-state.json")
     st.log("0-bootstrap", "orchestrator", f"Created product '{args.name}', mode={st.data.get('mode')}")
     st.save()
+    vcs = init_git(dst)
     print(f"Created product: products/{args.name}/")
+    print(vcs)
     print(f"Next: PYTHONPATH=framework python3 -m engine run {args.name}")
     return 0
 

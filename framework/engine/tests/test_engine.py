@@ -1,10 +1,13 @@
 """Offline engine tests: progression, gates, budget, pause / resume. Standard-library unittest only."""
 import json
+import os
+import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
+from engine.__main__ import init_git
 from engine.driver import ClaudeCLIDriver, ManualDriver
 from engine.runner import run
 from engine.state import State
@@ -176,6 +179,37 @@ class TestClaudeCLIDriver(unittest.TestCase):
         task = ClaudeCLIDriver.task("intake", "1-intake", "products/p", ["discovery.md"])
         self.assertIn("date '+%Y-%m-%d %H:%M'", task)
         self.assertIn("Never guess a time", task)
+
+
+class TestProductGit(unittest.TestCase):
+    """#13: a new product is its own git repository from 0-bootstrap."""
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.dir = Path(self.d.name)
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    @unittest.skipIf(shutil.which("git") is None, "git not installed")
+    def test_new_product_gets_a_repository_and_a_first_commit(self):
+        (self.dir / "PROJECT.md").write_text("x", encoding="utf-8")
+        ident = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com",
+                 "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
+        old = {k: os.environ.get(k) for k in ident}
+        os.environ.update(ident)
+        try:
+            msg = init_git(self.dir)
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        self.assertTrue((self.dir / ".git").is_dir())
+        self.assertIn("first commit", msg)
+        log = subprocess.run(["git", "log", "--oneline"], cwd=str(self.dir), capture_output=True, text=True).stdout
+        self.assertIn("0-bootstrap", log)
 
 
 if __name__ == "__main__":

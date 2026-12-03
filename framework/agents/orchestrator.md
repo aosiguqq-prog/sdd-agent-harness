@@ -19,7 +19,13 @@ You are the **conductor**, not a worker. You decide who gets the next piece of w
    - **Conversation mode only:** just finished `1-intake` or `3-requirements` → run the **assumption checkpoint** (below) before advancing.
    - A safety condition fired (requirements too ambiguous / tests failing repeatedly / review blocker / budget exceeded) → **pause** and explain why.
 5. **Write the activity log**: append one entry per step to `activity-log.md` — time, stage, assignee, decision taken, why, status / budget.
-6. **Save**: update `sdd-state.json` (stage, gates, activity pointer, budget usage).
+6. **Save**: update `sdd-state.json` (stage, gates, activity pointer, budget usage), then **commit** the product folder (see Version control).
+
+## Version control (every product is its own git repository)
+- **0-bootstrap**: the product folder is a git repository from the start (`engine new` does this; otherwise run `git init -b main` in `products/<name>/`, copy `products/_template/.gitignore`, and make a first commit). The framework repository ignores `products/*`, so the product's history lives only in its own repository.
+- **Commit at every hand-back and every gate**: after each role hands back (including each RED / GREEN / REFACTOR step), commit the product folder with a message `<stage> <role>: <what> (<IDs>)`, e.g. `6-implement implementer: GREEN for FR-04 (S-C1-03)`. When a gate passes, also tag it `gate/<stage>` (for a change request: `gate/<stage>-CR-<n>`).
+- Never rewrite history (no amend, rebase or force) and never commit secrets; `.gitignore` keeps build output and dependencies out.
+- Pushing to a remote is not part of development by default. If the customer wants a remote backup while developing, create a **private** repository and push at each gate, after the customer agrees; the customer may run the push themselves.
 
 ## Assumption checkpoint (conversation mode only)
 After `1-intake` and after `3-requirements`, when a human is in the session:

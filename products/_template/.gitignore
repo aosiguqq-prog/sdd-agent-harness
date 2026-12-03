@@ -1,0 +1,19 @@
+# Each product is its own git repository from 0-bootstrap (see framework/agents/orchestrator.md).
+# Build output, dependencies and local tool state are not committed.
+node_modules/
+dist/
+dist-*/
+build/
+coverage/
+htmlcov/
+.coverage
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*

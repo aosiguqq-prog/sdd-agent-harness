@@ -22,7 +22,7 @@ You own **SDD stage 9 (release)**.
 This role also covers deployment. For now only the first target is implemented:
 - **Target A · push source to GitHub (implemented as a scaffold)**: push the product source to a GitHub repository.
   - Pushing source **requires no packaging** (a wheel is only needed when the product must be `pip install`-able).
-  - Steps: `git init` (if needed) → commit → add the remote → `git push`.
+  - The product folder is already a git repository with its development history (orchestrator, Version control). Steps: commit the release → tag `v<x.y.z>` → create the GitHub repository and add it as the remote → push the branch and the tag. Only if the folder has no repository yet (an older product): `git init` first.
   - Prerequisite: the customer has configured a GitHub account and credentials; if not, stop and tell the customer.
 - **Target B · GitHub Pages (implemented, static sites only)**: publish the built site at `https://<owner>.github.io/<repo>/`.
   Use it when `release_target` in `sdd-state.json` is `github-pages` (decided by stack-advisor in 5-architecture; see the static-site test in `framework/agents/stack-advisor.md`). If the field is empty, apply that test yourself and record the result.

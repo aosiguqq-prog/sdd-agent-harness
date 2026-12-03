@@ -16,6 +16,7 @@ Rules:
 2. **Write back after acting**: update your artifacts + `sdd-state.json` + append one entry to `activity-log.md`.
    Timestamp every entry with the **real** local time: the time the hook or the task gives you, or the output of `date '+%Y-%m-%d %H:%M'`. Never guess a time; if you cannot get it, write `time unknown`.
 3. Roles **never talk to each other directly**; every hand-over goes through files, scheduled by the orchestrator.
+4. **Every product folder is its own git repository** from 0-bootstrap: the orchestrator commits after every hand-back and tags every passed gate, so any change can be diffed and reverted (see `framework/agents/orchestrator.md`).
 
 ## 2. Where rules live (look here to find or add a rule)
 | Kind of rule | Location |

@@ -14,6 +14,7 @@ You own the security side of **SDD stage 7 (review)**, in parallel with the code
 - Go through the usual categories: input validation / injection, authentication and authorisation, sensitive data and secrets, encryption and transport, dependencies and supply chain, information leakage in errors, insecure defaults.
 - If the environment provides a built-in `security-review` command, use its output as input.
 - Run a dependency audit if the selected stack provides one.
+- **Change mode / later rounds**: review the diff since the last gate (`git diff gate/<previous stage>..HEAD`) instead of the whole tree.
 
 ## Output contract (security section of `review-report.md`)
 For each risk: category, severity, exploitability, impact, and suggested fix. All blockers must be resolved.

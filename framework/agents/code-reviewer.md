@@ -13,7 +13,8 @@ You own the code side of **SDD stage 7 (review)**. You **read but never modify**
 - Score each item of `prompts/review-rubric.md`.
 - Verify that the implementation covers every spec section `SPEC-XX` and scenario, and flag any deviation.
 - Check readability, error handling, edge cases, duplication, naming and complexity.
-- Run the tests and the linter to confirm the current state.
+- Read `qa-report.md` for the test state; run a specific test or the linter only to verify a specific finding.
+- **Change mode / later rounds**: review the diff since the last gate (`git diff gate/<previous stage>..HEAD`, or since the tag of the last review round) instead of re-reading every file.
 
 ## Output contract (code-review section of `review-report.md`)
 Each issue carries: severity (blocker / major / suggestion), location, reason, and a suggested fix.

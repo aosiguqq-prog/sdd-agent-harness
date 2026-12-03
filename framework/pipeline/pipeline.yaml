@@ -33,8 +33,8 @@ stages:
   - id: 0-bootstrap
     name: Bootstrap
     agent: orchestrator
-    outputs: [PROJECT.md, sdd-state.json, activity-log.md]
-    gate: { type: auto, checklist: [product skeleton ready, state and activity log initialised] }
+    outputs: [PROJECT.md, sdd-state.json, activity-log.md, .gitignore]
+    gate: { type: auto, checklist: [product skeleton ready, state and activity log initialised, product folder is a git repository with a first commit] }
 
   - id: 1-intake
     name: Intake (clarify until the bar is met)
