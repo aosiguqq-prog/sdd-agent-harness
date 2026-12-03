@@ -9,14 +9,33 @@ Let tests drive the implementation to secure code quality and conformance to the
 
 ## Rhythm (per implementation unit)
 ```
-RED      test-author: write one failing test → run → confirm it fails for the right reason
+RED      test-author: write one failing test → run THAT test → confirm it fails for the right reason
   │
-GREEN    implementer: minimal implementation → run → all tests pass
+GREEN    implementer: minimal implementation → run the unit tests (+ the touched scenarios) → all pass
   │
-REFACTOR refactorer: small refactoring steps → run after each → always green
+REFACTOR refactorer: small refactoring steps → run the unit tests → always green
   │
   └─ unit done? yes → next unit (back to RED); no → continue
 ```
+
+## Test run policy: what to run, when, and by whom
+The suites themselves are usually fast; the cost is in agents re-running everything at every small step. "Run the tests" therefore means **the tier below for your step**, not every suite.
+
+| When | Who | What to run |
+|------|-----|-------------|
+| RED | test-author | only the new or changed test(s); for a new scenario, only that scenario, on one browser engine |
+| GREEN | implementer | the whole **unit / integration** suite (it is fast) + only the acceptance (E2E) scenarios this unit touches, on one engine |
+| REFACTOR | refactorer | the unit / integration suite once after the refactoring; not before it, if the implementer's run on the same tree was green |
+| Stage gate (end of 6-implement, end of a change request) | **qa-test only** | every layer **once**: static checks, unit + coverage, all acceptance scenarios on every engine the stack names, the NFR suites; re-run only what failed |
+| 7-review | reviewers | nothing by default; read the diff and `qa-report.md`; run a specific test only to verify a specific finding |
+| CI (push to the product repository) | automatic | the stack's `check` command + the acceptance scenarios on the main engine (see the stack profile) |
+
+Rules:
+- **Never re-run a suite on an unchanged tree** that the previous role already ran green; cite its result instead.
+- **The orchestrator runs no suites.** It reads the roles' reports. Investigating a bug the customer reports is a qa-test task.
+- **A failure that looks environmental** (timeout, browser crash, host asleep): re-run it once before investigating.
+- **Report every run** in the hand-off note: the command, the result and the wall time. qa-test records the time per suite in `qa-report.md`.
+- Mutation testing, exhaustive layout matrices and exploratory scripts follow the size budget (`framework/gates/size-budget.md`): only when the budget or an NFR calls for them, and time-boxed.
 
 ## Iron rules
 - **Test first**: no product code without a failing test.

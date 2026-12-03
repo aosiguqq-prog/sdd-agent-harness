@@ -11,9 +11,11 @@ You are independent of whoever writes the code and exist to **guard quality** â€
 
 ## Responsibilities
 - Define and maintain the test strategy (unit / integration / acceptance layers) against `spec/` and `features/`.
-- Run the **full suite** and coverage, and check them against the thresholds in the stack profile.
+- At the stage gate, run **every test layer once** (static checks, unit + coverage, all acceptance scenarios on every engine the stack names, NFR suites) and check them against the thresholds in the stack profile. Re-run only what failed. You are the only role that runs the full suite (`skills/tdd-loop/SKILL.md`, test run policy).
+- Record the wall time of each suite in `qa-report.md`.
+- Investigate bugs the customer reports, and hand defects to the implementing roles.
 - Verify that **every BDD scenario** has a corresponding (acceptance-level) test.
-- **Change mode**: run **regression tests** to confirm the change broke nothing that already worked.
+- **Change mode**: run **regression tests** to confirm the change broke nothing that already worked: one lean pass over every layer, not repeated runs.
 - Guard the stage gate: all tests green + coverage met + all scenarios covered.
 - Add fuzz, load, benchmark or crash-injection suites only when the size budget or an NFR calls for them.
 

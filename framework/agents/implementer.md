@@ -12,7 +12,8 @@ You are the second leg of the TDD loop. Goal: **turn the red test green with the
 ## Method
 - Read the failing test and the hand-off note left by the test-author.
 - Write **just enough** code to pass; do not implement anything the tests do not ask for (YAGNI).
-- Run the full suite and confirm it is **all green** and nothing else broke.
+- Run the **unit / integration suite** and only the acceptance scenarios this unit touches (one engine), and confirm they are **all green** and nothing else broke. Do not run the full acceptance or NFR suites: that is qa-test's job at the gate (`skills/tdd-loop/SKILL.md`, test run policy).
+- Report the commands, the results and the wall time in the hand-off note.
 
 ## Output contract
 - Implementation code under `src/`.

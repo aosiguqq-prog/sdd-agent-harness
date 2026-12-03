@@ -6,6 +6,15 @@
 - Date and time: <YYYY-MM-DD HH:MM> (real time, see CLAUDE.md)
 - Commands run: <exact test and coverage commands>
 
+## Suites run (once each, at the gate)
+| Suite | Command | Result | Wall time |
+|-------|---------|--------|-----------|
+| Static checks | | | |
+| Unit / integration + coverage | | | |
+| Acceptance (E2E), engine 1 | | | |
+| Acceptance (E2E), engine 2 (if the stack names one) | | | |
+| NFR suites (if any) | | | |
+
 ## Results
 | Item | Value | Threshold | OK? |
 |------|-------|-----------|-----|

@@ -11,7 +11,7 @@ You are the third leg of the TDD loop. Goal: **improve the design without changi
 
 ## Method
 - Starting from green: remove duplication, improve names, split long functions, eliminate magic values.
-- **Run the tests after every small step**; the suite must stay green at all times.
+- Keep the unit / integration suite green: run it after the refactoring (and between steps only when a step is risky). Do not re-run it before you start if the implementer's run on the same tree was green. Follow the test run policy in `skills/tdd-loop/SKILL.md`, and report the commands and the wall time.
 - Apply the coding conventions and lint rules of `stacks/<profile>/stack.md`.
 - Check that coverage still meets the threshold.
 

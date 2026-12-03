@@ -16,6 +16,9 @@ Principles: **MVP first, YAGNI.** Build the smallest product that meets the succ
 | ADRs | ≤ 3 | ≤ 6 | justify |
 | Test layers | unit + one acceptance test per scenario | + integration | + the NFR suites the product needs |
 | Fuzz / load / benchmark / crash-injection suites | only if the request asks | only for NFRs that require them | as needed |
+| Browser engines for acceptance (E2E) tests | one | one in routine runs; the second only at the stage gate | as the NFRs require |
+| Test matrices (screen sizes, devices, data combinations) | none | sampled: the smallest and largest case plus a few typical ones, not every combination | justify |
+| Mutation testing / exploratory scripts | no | only when the customer asks; exploratory work time-boxed | as needed |
 
 ## How the size is set
 - **Conversation mode:** intake asks the customer, with a recommended class as the default answer.

@@ -36,6 +36,12 @@ pnpm add -D vitest @testing-library/react playwright @cucumber/cucumber eslint p
 - Run: `pnpm vitest run`; watch with `pnpm vitest`
 - Coverage: `pnpm vitest run --coverage`; thresholds lines ≥ 80% / core branches ≥ 90%
 
+## Which tests run when
+Follow the test run policy in `skills/tdd-loop/SKILL.md`. For this stack:
+- One test file: `npx vitest run <file>`. One scenario: `npx cucumber-js --name "<scenario name>"` (or a tag).
+- Routine runs (RED / GREEN / REFACTOR) use **Chromium** only; WebKit runs once, at the stage gate, by qa-test.
+- CI in the product repository: `npm run check` plus the acceptance scenarios on Chromium, as a `test:e2e:ci` script that first installs the browser (`npx playwright install --with-deps chromium`) and then runs the scenarios on Chromium; `.github/workflows/deploy-pages.yml` runs it if it exists.
+
 ## BDD acceptance tests
 - Tool: **@cucumber/cucumber** (runs `features/*.feature`) + Playwright for end-to-end
 - Step definitions: `features/steps/`

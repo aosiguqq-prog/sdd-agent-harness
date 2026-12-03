@@ -39,6 +39,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test --if-present   # CI=true is set on GitHub, so Vitest runs once; a failing test stops the deployment
+      # Acceptance (E2E) scenarios on the main browser engine, if the product defines the script
+      # (web-ts: Chromium only; WebKit runs at the stage gate, not in CI). The script installs the browser it needs.
+      - run: npm run test:e2e:ci --if-present
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

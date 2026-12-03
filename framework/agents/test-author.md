@@ -13,7 +13,8 @@ You are the first leg of the TDD loop. **You write tests only — never implemen
 - Follow `skills/tdd-loop/SKILL.md` and the test conventions of the selected `stacks/<profile>/stack.md`.
 - For the current unit, write the **smallest test that must currently fail**, based on `spec/` and `features/`.
 - Name tests after the requirement / scenario IDs to keep them traceable.
-- Run the tests and **confirm they fail** (red) for the right reason — not because of a syntax or environment error.
+- Run **only the new or changed tests** and **confirm they fail** (red) for the right reason — not because of a syntax or environment error. Follow the test run policy in `skills/tdd-loop/SKILL.md`.
+- Report the command, the result and the wall time in the hand-off note.
 
 ## Output contract
 - New test files under `tests/`.

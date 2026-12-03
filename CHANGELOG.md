@@ -23,6 +23,7 @@ Entry format: `- <what changed> (#<issue>; found in RUN-<date>-<product>)`
 - Decision record: in conversation mode the orchestrator records each customer decision (context, options, reason, consequences, affected artifacts) in the product's `decisions.md` as `DEC-nnn`, and the artifacts reference the ID; the evaluator checks that decisions are reflected (#11; requested before the next trial run).
 
 ### Changed
+- Test run policy: each TDD step runs only its tier (RED: the new test; GREEN: unit suite + touched scenarios on one engine; REFACTOR: unit suite once), only qa-test runs every layer once at the gate, reviewers and the orchestrator run no suites, and every run reports its wall time; the size budget caps browser engines, test matrices and mutation testing; CI runs the main engine's acceptance scenarios (#12; found in RUN-2026-11-14-pineapple-sweeper).
 - The product template's 6-implement now names the TDD relay `test-author+implementer+refactorer+qa-test` and describes the per-unit loop, matching `pipeline.yaml`; the engine runs one pass of each role for now (per-unit loop tracked in #9) (#6; found in RUN-2026-11-08-habit-tracker).
 - `claude-cli` driver: installing packages into the system Python is blocked (`--disallowedTools` for `pip`, `python -m pip`, `ensurepip`, `sudo`); roles may install only into the product's own `<product>/.venv` (#8; found in RUN-2026-11-08-habit-tracker).
 

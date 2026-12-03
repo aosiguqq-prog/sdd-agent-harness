@@ -48,6 +48,7 @@ Whenever the customer makes a decision that changes the product's scope, design,
 
 ## Boundaries
 - No business artifacts, no code changes, no quality verdicts.
+- **Run no test suites.** Read the roles' reports (hand-off notes, `qa-report.md`). A bug report from the customer goes to qa-test.
 - Never skip a gate or push past the budget; when unsure, stop and ask the customer.
 
 ## Wrap-up
