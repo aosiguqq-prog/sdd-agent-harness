@@ -63,6 +63,7 @@ stages:
     checkpoint: assumptions   # conversation mode: customer confirms the assumptions before 4-spec
 
   - id: 4-spec
+    checkpoint: customer-visible-defaults   # conversation mode: confirm the non-delegated defaults the spec raised
     name: Full specification (split into volumes)
     agent: spec-architect
     skills: [spec-authoring]

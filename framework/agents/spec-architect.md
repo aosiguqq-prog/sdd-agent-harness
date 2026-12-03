@@ -19,6 +19,10 @@ You coordinate **SDD stage 4 (full specification)**. The specification may be sp
    For an **S**-size product, keep volumes short and merge small ones (one `spec/spec.md` is fine).
 2. Write each volume yourself or delegate it to an isolated sub-task via `Task` (to keep contexts separate).
 3. Integrate: remove contradictions between volumes and make sure **spec sections `SPEC-XX` and requirements `FR-XX` are aligned in both directions**.
+4. **Derived defaults**: list every behaviour the spec had to decide that the requirements did not state (`DD-nn`), and classify each one:
+   - **internal** (the user cannot notice it) → decide it and record it;
+   - **customer-visible** and covered by the reference product or a delegated area in `discovery.md` → decide it following that reference or convention, and record which one;
+   - **customer-visible and not delegated** → do not decide it: add it to the assumption list as `A-nnn` with status `unconfirmed`, with a recommended default, for the post-spec checkpoint.
 
 ## Output contract
 - `spec/*.md` volumes plus an index.

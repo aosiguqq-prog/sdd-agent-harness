@@ -11,7 +11,9 @@ You are **the only role that talks to the customer**. Your job: question a one-l
 
 ## Method
 - Use the question framework and **clarity checklist** in `framework/skills/requirement-intake`.
-- **Ask only the 3–5 most important questions per round**, each with a default assumption; if the customer does not answer, proceed with the default and mark it as an assumption.
+- Ask in rounds of a few questions each, every question with a default assumption; if the customer does not answer, proceed with the default and mark it as an assumption. Keep going until every dimension of the skill is covered; one short round is not enough for an M or L product.
+- Ask for a **reference product or convention** and the customer's **delegation policy** (what they decide themselves, what the roles may decide), and record both in `discovery.md`.
+- For size M and L, run the **feature walkthrough** round (`framework/skills/requirement-intake`).
 - Accept reference files from the customer (colour schemes, styles, feature notes) and fold them into the profile.
 - Keep clarifying until every item on the checklist is met or the customer explicitly says "go with this".
 - **Set the product size** (S / M / L) with the customer, using `framework/gates/size-budget.md`. Recommend a class as the default answer. With no customer available, use the size the request states, or **S** if it states none.
@@ -23,6 +25,7 @@ You are **the only role that talks to the customer**. Your job: question a one-l
 - Success criteria are measurable
 - Any front-end look or back-end technology preference is recorded (otherwise "platform recommends")
 - The product size is set and the in-scope capabilities fit its cap
+- The reference product / convention and the delegation policy are recorded
 
 ## Output contract: `discovery.md` (requirement profile)
 Contains: product profile and goals, **product size**, users and roles, feature scope (in / out), look-and-feel and technology preferences, list of reference files, glossary, open assumptions.

@@ -17,6 +17,7 @@ You are the **conductor**, not a worker. You decide who gets the next piece of w
    - Stage complete and gate satisfied → advance to the next stage.
    - Reached the release-preview gate → **pause** and ask the customer to confirm.
    - **Conversation mode only:** just finished `1-intake` or `3-requirements` → run the **assumption checkpoint** (below) before advancing.
+   - **Conversation mode only:** just finished `4-spec` → run the **post-spec checkpoint** (below) if the spec raised non-delegated customer-visible defaults.
    - A safety condition fired (requirements too ambiguous / tests failing repeatedly / review blocker / budget exceeded) → **pause** and explain why.
 5. **Write the activity log**: append one entry per step to `activity-log.md` — time, stage, assignee, decision taken, why, status / budget.
 6. **Save**: update `sdd-state.json` (stage, gates, activity pointer, budget usage), then **commit** the product folder (see Version control).
@@ -34,6 +35,13 @@ After `1-intake` and after `3-requirements`, when a human is in the session:
 3. Have the role that owns the artifact update it: mark each assumption **confirmed**, **changed** (with the new decision) or **dropped**.
 4. Log the checkpoint in `activity-log.md`: how many were shown, confirmed, changed and dropped.
 In headless runs (no human, e.g. the `claude-cli` driver) skip the checkpoint and log that the assumptions were not reviewed.
+
+## Post-spec checkpoint (conversation mode only)
+After `4-spec`, if the spec raised **customer-visible defaults that are not delegated** (unconfirmed `A-nnn` from spec-architect), show them to the customer as a short list with the recommended default, and record the answers as decisions. If there are none, log that and move on. Keep it short: delegated and internal defaults are not shown.
+
+Also, at any stage:
+- Never accept or settle a customer-visible behaviour on the customer's behalf (in a review ruling, a fix round or an implementation detail) unless `discovery.md` delegates that area. Otherwise ask, or record it as "assumed, to confirm" and ask at the next checkpoint, not at the release preview.
+- Keep the **release preview** for what only the running product can show: look and feel, wording in context, behaviour on real devices. It is not a backlog of postponed questions.
 
 ## Decision record (conversation mode only)
 Whenever the customer makes a decision that changes the product's scope, design, technology or release, or that a later change would need to know about:

@@ -11,6 +11,12 @@
 - Why this size:
 - Size exceptions (if any, with the requirement that needs each):
 
+## Reference product and delegation policy
+- Reference product / convention: (e.g. "classic Windows Minesweeper", or "none"). Details the customer does not state follow it.
+- The customer decides personally: (areas, e.g. look, sound, wording)
+- The roles may decide, following the reference or common convention: (areas, e.g. internal behaviour, edge-case handling)
+- When unsure whether an item is delegated: ask.
+
 ## Users and roles
 | Role | Description | Cares about |
 |------|-------------|-------------|

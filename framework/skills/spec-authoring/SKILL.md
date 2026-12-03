@@ -23,6 +23,9 @@ Expand "requirements + scenarios" into a **complete specification** that a devel
 - **Acceptance / test points**: what counts as a correct implementation
 - **Edge cases and errors**: invalid input, extreme values, concurrency
 
+## Derived defaults
+Writing a precise spec always surfaces behaviours nobody stated (what a restart hides, what happens on an unexpected input). Record each as `DD-nn` with its classification: internal, customer-visible but delegated (name the reference or convention followed), or customer-visible and not delegated (raised as an unconfirmed assumption for the customer). See `framework/agents/spec-architect.md`.
+
 ## Quality bar (INVEST + testable)
 - Unambiguous: everyone reads the same sentence the same way
 - Testable: every item can be turned into at least one test
