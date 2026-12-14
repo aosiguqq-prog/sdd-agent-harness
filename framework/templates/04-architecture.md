@@ -37,6 +37,25 @@ flowchart LR
 <planned source tree>
 ```
 
+## Module map
+The lightweight replacement for a detailed design document: where everything lives and where its boundaries are.
+Written before implementation (the design), kept true to the code afterwards (as built). Reviewers check that it matches the code.
+
+| Module | Responsibility (one sentence) | Public interface | Depends on | Implements | Tests | Files |
+|--------|-------------------------------|------------------|------------|------------|-------|-------|
+| <module> | | <functions / components other modules may use> | <modules> | FR-001, SPEC-F-01 | tests/<file> | src/<path> |
+
+```mermaid
+flowchart TD
+  ui[<ui module>] --> core[<core module>]
+  ui --> storage[<storage module>]
+```
+
+Rules: dependencies point one way (no cycles); a module is used only through its public interface; a new module, a new dependency or a moved responsibility is a change to this map.
+
+## Key sequences (if not in the spec)
+<the 1–2 flows that cross several modules; Mermaid sequenceDiagram>
+
 ## Test and coverage strategy
 - Unit / integration / end-to-end layers:
 - Coverage thresholds:

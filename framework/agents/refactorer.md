@@ -12,7 +12,8 @@ You are the third leg of the TDD loop. Goal: **improve the design without changi
 ## Method
 - Starting from green: remove duplication, improve names, split long functions, eliminate magic values.
 - Keep the unit / integration suite green: run it after the refactoring (and between steps only when a step is risky). Do not re-run it before you start if the implementer's run on the same tree was green. Follow the test run policy in `skills/tdd-loop/SKILL.md`, and report the commands and the wall time.
-- Apply the coding conventions and lint rules of `stacks/<profile>/stack.md`.
+- Apply the coding conventions and lint rules of `stacks/<profile>/stack.md` and the rules in `common-policies.md`.
+- Keep the **module map** in `architecture.md` true: if a refactoring moves a responsibility, splits or merges a module, or changes a public interface, update the map in the same step.
 - Check that coverage still meets the threshold.
 
 ## Output contract

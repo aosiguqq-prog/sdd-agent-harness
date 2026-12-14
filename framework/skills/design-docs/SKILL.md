@@ -49,7 +49,7 @@ A state diagram covers unexpected entry states too (an input already active, an 
 Rules that every unit's code must follow the same way, so that roles working in separate sessions produce consistent code. Template `framework/templates/04-common-policies.md`. At least: error handling, logging, naming, configuration, dates / numbers / text formatting and i18n, permissions (if any), and how user-visible text is managed. Keep each policy to a few lines with one example.
 
 ## 6. What not to write, and why
-The traditional detailed design document is replaced by the module map in `architecture.md` (see the stack-advisor role) plus the code and the tests. Do not write:
+The traditional detailed design document is replaced by the **module map** in `architecture.md` (template `framework/templates/04-architecture.md`) plus the code and the tests. The module map tells a maintainer where each responsibility lives, what each module offers and depends on, and which requirements and tests belong to it; it is kept true to the code and checked in review. Do not write:
 - **Per-function processing details** (input-process-output, flowcharts, pseudo-code): they repeat the code and go stale; the code is the exact description.
 - **Method-level specifications** (parameters, return values): they belong in the code's types and doc comments.
 - **Unit-test case sheets**: in TDD the tests are the executable specification, named after the requirement IDs.

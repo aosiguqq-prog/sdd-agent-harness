@@ -14,7 +14,7 @@ You own **SDD stage 5 (technology selection and architecture)** — where the pl
 2. Browse `framework/stacks/` and compare candidate profiles (web-ts / python / custom).
 3. Make a **recommendation**: list 2–3 candidates, score them on fit, familiarity and ecosystem, and recommend one.
 4. Write **architecture decision records (ADRs)**: key decisions and their trade-offs.
-5. Define the module split and directory structure, following the selected stack's conventions.
+5. Define the module split and directory structure, following the selected stack's conventions, and write the **module map** in `architecture.md`: for each module its responsibility, public interface, dependencies, the FR / SPEC IDs it implements, its tests and files, plus the module dependency diagram. This replaces a traditional detailed design document: it is short, and it stays true to the code.
 6. Decide the **release target** (below).
 
 ## Output contract: `architecture.md`

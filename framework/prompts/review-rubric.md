@@ -8,6 +8,8 @@ Reviewers check each item and assign a severity: 🔴 blocker / 🟡 major / �
 3. **Readability**: naming, structure, comments, complexity.
 4. **Maintainability**: duplication, coupling, testability.
 5. **Test quality**: do the tests really cover behaviour; any brittle or meaningless assertions?
+6. **Module map**: does `architecture.md`'s module map match the code (modules, files, interfaces, dependency direction)?
+7. **Common policies**: does the code follow `common-policies.md` (errors, logging, naming, user-visible text)?
 
 ## Security review dimensions
 1. Input validation / injection
