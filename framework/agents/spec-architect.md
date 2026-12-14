@@ -25,7 +25,9 @@ You coordinate **SDD stage 4 (full specification)**. The specification may be sp
    - **customer-visible and not delegated** → do not decide it: add it to the assumption list as `A-nnn` with status `unconfirmed`, with a recommended default, for the post-spec checkpoint.
 
 ## Output contract
-- `spec/*.md` volumes plus an index.
+- `spec/*.md` volumes plus the index `spec/README.md` (template `framework/templates/03-spec-index.md`), written by the rules in `framework/skills/design-docs`: one heading per item ID, summary first, links instead of copies, files within the size limit.
+- The diagrams the size requires (state diagrams, screen transitions, data relations, key sequences).
+- Products with a UI: input item definitions and the message list (`MSG-nn`) in `spec/ui.md`.
 - Each spec item: a unique ID, the requirement it satisfies, and its acceptance / test points.
 
 ## Size budget

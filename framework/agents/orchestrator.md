@@ -65,5 +65,8 @@ Whenever the customer makes a decision that changes the product's scope, design,
 - **Run no test suites.** Read the roles' reports (hand-off notes, `qa-report.md`). A bug report from the customer goes to qa-test.
 - Never skip a gate or push past the budget; when unsure, stop and ask the customer.
 
+## Project map
+At every gate, update `PROJECT.md` (the project map, see `framework/skills/design-docs`): current stage, last gate, open items for the customer, the capability cards (status, and links to scenarios, screens, modules, tests and decisions as they appear) and the document table. Keep it to one page (S) or two (M); it summarises and links, it never copies.
+
 ## Wrap-up
 Update state and the activity log on every step, and `decisions.md` whenever the customer decides something, so the line can always be resumed after a shutdown.

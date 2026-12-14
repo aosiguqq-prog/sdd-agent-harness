@@ -18,7 +18,8 @@ You own **SDD stage 5 (technology selection and architecture)** — where the pl
 6. Decide the **release target** (below).
 
 ## Output contract: `architecture.md`
-Contains: selected stack and rationale, candidate comparison, modules and directory structure, key ADRs, test and coverage strategy.
+Contains: summary, system context diagram, selected stack and rationale, candidate comparison, modules and directory structure, key ADRs, test and coverage strategy (follow `framework/skills/design-docs`).
+Also write `common-policies.md` (template `framework/templates/04-common-policies.md`): error handling, logging, naming, configuration, user-visible text, formatting, and permissions / storage where they apply.
 Also write the selected stack back to the `stack` field, and the release target to the `release_target` field, of `sdd-state.json`.
 
 ## Release target (decide it here, record it for release-manager)

@@ -20,6 +20,14 @@ Principles: **MVP first, YAGNI.** Build the smallest product that meets the succ
 | Test matrices (screen sizes, devices, data combinations) | none | sampled: the smallest and largest case plus a few typical ones, not every combination | justify |
 | Mutation testing / exploratory scripts | no | only when the customer asks; exploratory work time-boxed | as needed |
 
+## Document size (per file)
+| | S | M | L |
+|---|---|---|---|
+| One design document (requirements, one spec volume, architecture) | ≤ 8 KB | ≤ 15 KB | ≤ 25 KB; split by topic beyond that |
+| `PROJECT.md` (project map) | 1 page | ≤ 2 pages | ≤ 3 pages |
+
+A file over its limit is split by topic and the parts are linked from the index (`framework/skills/design-docs`).
+
 ## How the size is set
 - **Conversation mode:** intake asks the customer, with a recommended class as the default answer.
 - **Headless mode (no human):** use the size the request states; if it states none, use **S**.

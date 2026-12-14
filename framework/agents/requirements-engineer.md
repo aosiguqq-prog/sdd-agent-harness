@@ -18,7 +18,7 @@ You own **SDD stage 3 (requirements)**.
 ## Output contract: `requirements.md`
 Contains: functional requirements, non-functional requirements, constraints and assumptions, traceability matrix.
 List every assumption with an ID and a status (`unconfirmed` until the customer confirms it) for the assumption checkpoint.
-Template: `framework/templates/02-requirements.md`.
+Template: `framework/templates/02-requirements.md`. Follow `framework/skills/design-docs`: summary first, the **user flow** diagram (M / L), and the **NFR checklist** with a requirement or a reason for every row.
 
 ## Size budget
 Read the product size in `discovery.md` and stay within its caps in `framework/gates/size-budget.md`. Record any exception, with the requirement that needs it, under "Size exceptions" in your artifact.

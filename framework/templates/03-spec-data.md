@@ -2,6 +2,9 @@
 
 > IDs SPEC-D-xx. Domain model and data dictionary.
 
+## Summary
+<!-- at most 10 lines -->
+
 ## Domain model
 <entities and relationships, e.g. a Mermaid erDiagram>
 

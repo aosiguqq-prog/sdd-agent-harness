@@ -68,15 +68,15 @@ stages:
     agent: spec-architect
     skills: [spec-authoring]
     inputs: [requirements.md, "features/*.feature"]
-    outputs: ["spec/*.md"]
-    gate: { type: auto, checklist: [unambiguous and testable, SPEC <-> FR aligned both ways] }
+    outputs: ["spec/*.md", spec/README.md]   # spec/README.md = the index (framework/skills/design-docs)
+    gate: { type: auto, checklist: [unambiguous and testable, SPEC <-> FR aligned both ways, index complete, required diagrams present] }
 
   - id: 5-architecture
     name: Stack selection and architecture
     agent: stack-advisor
     inputs: [spec/, requirements.md]
-    outputs: [architecture.md]
-    gate: { type: auto, checklist: [stack selected or custom stack justified, module / directory layout final] }
+    outputs: [architecture.md, common-policies.md]
+    gate: { type: auto, checklist: [stack selected or custom stack justified, module / directory layout final, common policies written] }
 
   - id: 6-implement
     name: TDD implementation + independent QA

@@ -9,6 +9,8 @@ Gates are either `auto` (checked by a checklist / machine) or `human` (needs a p
 - `sdd-state.json` is updated (stage status, gate result)
 - The product folder is committed, and the passed gate is tagged `gate/<stage>`
 - The artifact is unambiguous and can be consumed directly by the next role
+- Design documents follow `framework/skills/design-docs`: summary first, one heading per ID, links instead of copies, within the document size limit
+- `PROJECT.md` (the project map) reflects this gate
 - Conversation mode: every customer decision taken in this stage is recorded in `decisions.md` and referenced by ID in the artifact it changed
 
 ## Gate highlights per stage
@@ -17,9 +19,9 @@ Gates are either `auto` (checked by a checklist / machine) or `human` (needs a p
 |-------|----------|-----------|
 | 1 intake | Clarity checklist met; scope (in / out) clear; product size set; reference product and delegation policy recorded; M / L: feature walkthrough done; conversation mode: assumptions confirmed by the customer | auto (pause if ambiguous) + **customer** in conversation mode |
 | 2 BDD | Happy path for every core capability, negative scenarios for errors; scenario count within the size budget | auto |
-| 3 requirements | Every requirement traceable to a scenario; NFRs complete; FR / NFR counts within the size budget; conversation mode: assumptions confirmed by the customer | auto + **customer** in conversation mode |
-| 4 specification | Unambiguous, testable, aligned with requirements both ways; every derived default classified; conversation mode: non-delegated customer-visible defaults confirmed by the customer | auto + **customer** in conversation mode |
-| 5 architecture | Selection justified (ADR); directory layout final | auto |
+| 3 requirements | Every requirement traceable to a scenario; NFR checklist answered row by row; M / L: user flow diagram; FR / NFR counts within the size budget; conversation mode: assumptions confirmed by the customer | auto + **customer** in conversation mode |
+| 4 specification | Unambiguous, testable, aligned with requirements both ways; `spec/README.md` index complete; required diagrams present; UI products: input items and message list; every derived default classified; conversation mode: non-delegated customer-visible defaults confirmed by the customer | auto + **customer** in conversation mode |
+| 5 architecture | Selection justified (ADR); system context diagram; `common-policies.md` written; directory layout final | auto |
 | 6 implementation | All green + coverage threshold + every scenario covered; `qa-report.md` written with verdict PASS | qa-test |
 | 7 review | No blockers; implementation ≈ spec; security passed | reviewers |
 | 8 evaluation | Process, quality and goal attainment assessed; `retrospective.md` lists framework findings with evidence | evaluator |

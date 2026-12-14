@@ -44,6 +44,7 @@ Rules:
 - The mode is recorded in `sdd-state.json` (`mode`); the method is in `skills/change-management`.
 
 ## 6. Traceability (quality red line)
+Design documents are written by `framework/skills/design-docs`: one heading per ID, summary first, links instead of copies, required diagrams, within the size limit; `PROJECT.md` is the one-page project map for people.
 Always maintain `requirement FR/NFR ⇄ scenario ⇄ spec SPEC ⇄ test TEST`. Any broken link fails the gate; the chain is also the basis of impact analysis in change mode.
 
 ## 7. Safety and budget

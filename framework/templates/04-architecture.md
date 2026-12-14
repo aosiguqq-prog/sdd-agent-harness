@@ -1,6 +1,16 @@
 # Architecture and stack selection · <product>
 
-> Stage 5 artifact.
+> Stage 5 artifact. Follow `framework/skills/design-docs`.
+
+## Summary
+<!-- at most 10 lines -->
+
+## System context
+```mermaid
+flowchart LR
+  User((User)) --> App[<product>]
+  App --> Ext[<external service, if any>]
+```
 
 ## Selected stack
 - Profile: `stacks/<profile>`

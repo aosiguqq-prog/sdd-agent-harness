@@ -2,6 +2,9 @@
 
 > IDs SPEC-A-xx. Interface contracts (REST / GraphQL / RPC / function signatures).
 
+## Summary
+<!-- at most 10 lines -->
+
 ## Common conventions
 - Protocol / format: <REST + JSON / …>
 - Authentication: <method>

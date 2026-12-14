@@ -2,6 +2,9 @@
 
 > IDs SPEC-N-xx. Turns the NFRs into concrete, testable metrics and mechanisms.
 
+## Summary
+<!-- at most 10 lines -->
+
 | ID | Category | Metric / requirement (measurable) | Implementation / verification | Source |
 |----|----------|-----------------------------------|-------------------------------|--------|
 | SPEC-N-01 | Performance | P95 < 300 ms @ 100 concurrent users | load-test script | NFR-001 |
