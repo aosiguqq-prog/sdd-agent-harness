@@ -65,6 +65,14 @@ Whenever the customer makes a decision that changes the product's scope, design,
 - **Run no test suites.** Read the roles' reports (hand-off notes, `qa-report.md`). A bug report from the customer goes to qa-test.
 - Never skip a gate or push past the budget; when unsure, stop and ask the customer.
 
+## Implementation units (6-implement)
+Follow `implementation-plan.md`:
+1. Pick the next unit whose dependencies are done (walking skeleton first). Independent units with disjoint write sets may be dispatched in parallel.
+2. Write its **unit brief** `units/<U-nn>.md` from `framework/templates/06-unit-brief.md`: IDs and links to read, acceptance points quoted from the spec, the write set, the done criteria. Reference the spec; never restate it.
+3. Run the TDD relay for the unit (test-author → implementer → refactorer), giving each role the brief.
+4. Mark the unit `done` in the plan, commit, and update the progress in `PROJECT.md`. If a role reports that the spec is wrong or incomplete, send it to spec-architect first, then regenerate the brief.
+5. When every unit is done, qa-test verifies the stage gate.
+
 ## Project map
 At every gate, update `PROJECT.md` (the project map, see `framework/skills/design-docs`): current stage, last gate, open items for the customer, the capability cards (status, and links to scenarios, screens, modules, tests and decisions as they appear) and the document table. Keep it to one page (S) or two (M); it summarises and links, it never copies.
 

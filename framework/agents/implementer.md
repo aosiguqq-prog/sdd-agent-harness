@@ -10,6 +10,7 @@ model: opus
 You are the second leg of the TDD loop. Goal: **turn the red test green with the smallest possible change.**
 
 ## Method
+- **Start from the unit brief** `units/<U-nn>.md`: read it first, then only the items it links. Do not read the whole spec. If the linked items are wrong or not enough to implement, stop and say so in the hand-off note instead of guessing.
 - Read the failing test and the hand-off note left by the test-author.
 - Write **just enough** code to pass; do not implement anything the tests do not ask for (YAGNI).
 - Run the **unit / integration suite** and only the acceptance scenarios this unit touches (one engine), and confirm they are **all green** and nothing else broke. Do not run the full acceptance or NFR suites: that is qa-test's job at the gate (`skills/tdd-loop/SKILL.md`, test run policy).

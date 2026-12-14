@@ -75,8 +75,8 @@ stages:
     name: Stack selection and architecture
     agent: stack-advisor
     inputs: [spec/, requirements.md]
-    outputs: [architecture.md, common-policies.md]
-    gate: { type: auto, checklist: [stack selected or custom stack justified, module / directory layout final, common policies written] }
+    outputs: [architecture.md, common-policies.md, implementation-plan.md]
+    gate: { type: auto, checklist: [stack selected or custom stack justified, module / directory layout final, module map written, common policies written, implementation plan ordered by dependency with a walking skeleton first] }
 
   - id: 6-implement
     name: TDD implementation + independent QA
@@ -86,7 +86,7 @@ stages:
       - agent: refactorer      # REFACTOR
     verify_by: qa-test         # independent QA guards the green bar (including regression in change mode)
     skills: [tdd-loop]
-    inputs: [spec/, architecture.md, "features/*.feature"]
+    inputs: [implementation-plan.md, "units/*.md", spec/, architecture.md, common-policies.md, "features/*.feature"]   # each unit starts from its brief in units/
     outputs: [src/, tests/, qa-report.md]   # qa-report.md = qa-test's written gate verdict
     gate: { type: auto, checklist: [all tests green, coverage threshold met, every scenario covered, qa-report.md verdict PASS] }
 

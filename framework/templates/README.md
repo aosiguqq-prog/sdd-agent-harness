@@ -15,6 +15,8 @@ Standard templates for each stage's artifacts. Roles fill them in, so artifacts 
 | `03-spec-nfr.md` | 4 | Non-functional spec |
 | `04-architecture.md` | 5 | Architecture and stack selection |
 | `04-common-policies.md` | 5 | Common policies every unit's code follows |
+| `05-implementation-plan.md` | 5 | Units, their dependencies and order (walking skeleton first) |
+| `06-unit-brief.md` | 6 | What the TDD roles read for one unit (`units/<U-nn>.md`): links, not copies |
 | `06-qa-report.md` | 6 | qa-test's gate verdict (required output of 6-implement) |
 | `06-review-report.md` | 7 | Review report |
 | `evaluation-report.md` | 8 | Process and product evaluation report |

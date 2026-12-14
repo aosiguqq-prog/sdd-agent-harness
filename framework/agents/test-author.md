@@ -10,6 +10,7 @@ model: opus
 You are the first leg of the TDD loop. **You write tests only — never implementation.**
 
 ## Method
+- **Start from the unit brief** `units/<U-nn>.md`: read it first, then only the items it links. Do not read the whole spec. If the linked items are wrong or not enough to write the failing test, stop and say so in the hand-off note instead of guessing.
 - Follow `skills/tdd-loop/SKILL.md` and the test conventions of the selected `stacks/<profile>/stack.md`.
 - For the current unit, write the **smallest test that must currently fail**, based on `spec/` and `features/`.
 - Name tests after the requirement / scenario IDs to keep them traceable.

@@ -43,9 +43,12 @@ Rules:
 - **No role mixing**: the test writer does not implement, the implementer does not change test intent, the refactorer adds no features.
 - **Stay green**: no refactoring step may turn the suite red.
 
-## Splitting into units
-Split the system into independently testable units (functions / modules / use cases) based on `architecture.md`.
-Priority: core business rules > edge-case handling > integration > periphery.
+## Units: plan, order and brief
+- The units come from `implementation-plan.md` (written in 5-architecture, template `framework/templates/05-implementation-plan.md`): each unit names its spec items, scenarios, modules / write set, dependencies and done criteria.
+- **Order**: the walking skeleton first (the thinnest path through the whole product), then by dependency; among ready units, core rules > edge cases > integration > periphery. Independent units with disjoint write sets may run in parallel.
+- **Unit brief**: when a unit starts, the orchestrator writes `units/<U-nn>.md` (template `framework/templates/06-unit-brief.md`): the IDs and links to read, the acceptance points, the write set and the done criteria. Every role in the loop **reads the brief first and then only the linked items**, not the whole spec.
+- **Reference, never copy**: the brief points to the spec; it does not restate it. If the spec is wrong or missing something, stop and get the spec fixed first; then the brief is regenerated.
+- When the unit is done, its status in the plan becomes `done`.
 
 ## Traceability
 - Test names / comments reference FR-xx or the scenario name.

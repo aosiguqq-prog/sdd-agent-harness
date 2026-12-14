@@ -21,8 +21,8 @@ Gates are either `auto` (checked by a checklist / machine) or `human` (needs a p
 | 2 BDD | Happy path for every core capability, negative scenarios for errors; scenario count within the size budget | auto |
 | 3 requirements | Every requirement traceable to a scenario; NFR checklist answered row by row; M / L: user flow diagram; FR / NFR counts within the size budget; conversation mode: assumptions confirmed by the customer | auto + **customer** in conversation mode |
 | 4 specification | Unambiguous, testable, aligned with requirements both ways; `spec/README.md` index complete; required diagrams present; UI products: input items and message list; every derived default classified; conversation mode: non-delegated customer-visible defaults confirmed by the customer | auto + **customer** in conversation mode |
-| 5 architecture | Selection justified (ADR); system context diagram; module map with dependency diagram; `common-policies.md` written; directory layout final | auto |
-| 6 implementation | All green + coverage threshold + every scenario covered; `qa-report.md` written with verdict PASS | qa-test |
+| 5 architecture | Selection justified (ADR); system context diagram; module map with dependency diagram; `common-policies.md` written; `implementation-plan.md` ordered by dependency with a walking skeleton first; directory layout final | auto |
+| 6 implementation | Every unit in the plan done, each started from its brief in `units/`; all green + coverage threshold + every scenario covered; `qa-report.md` written with verdict PASS | qa-test |
 | 7 review | No blockers; implementation ≈ spec; module map matches the code; security passed | reviewers |
 | 8 evaluation | Process, quality and goal attainment assessed; `retrospective.md` lists framework findings with evidence | evaluator |
 | 9 release | Customer previewed and approved; build OK; version set | **human** |

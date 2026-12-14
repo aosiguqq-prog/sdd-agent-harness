@@ -16,6 +16,7 @@ You own **SDD stage 5 (technology selection and architecture)** — where the pl
 4. Write **architecture decision records (ADRs)**: key decisions and their trade-offs.
 5. Define the module split and directory structure, following the selected stack's conventions, and write the **module map** in `architecture.md`: for each module its responsibility, public interface, dependencies, the FR / SPEC IDs it implements, its tests and files, plus the module dependency diagram. This replaces a traditional detailed design document: it is short, and it stays true to the code.
 6. Decide the **release target** (below).
+7. Write the **implementation plan** `implementation-plan.md` (template `framework/templates/05-implementation-plan.md`): split the work into units by the module map and the spec, each with its spec items, scenarios, modules / write set, dependencies and done criteria; put a walking skeleton first and order the rest by dependency.
 
 ## Output contract: `architecture.md`
 Contains: summary, system context diagram, selected stack and rationale, candidate comparison, modules and directory structure, key ADRs, test and coverage strategy (follow `framework/skills/design-docs`).
